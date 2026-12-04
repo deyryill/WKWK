@@ -166,26 +166,47 @@ document.addEventListener('click', function (e) {
 });
 
 document.querySelectorAll('.btn-edit-post').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    const card = this.closest('.content-item');
-    const bodyEl = card ? card.querySelector('.post-body') : null;
-    if (!bodyEl) return;
+    btn.addEventListener('click', function () {
+      const card = this.closest('.content-item');
+      if (!card) return;
 
-    const existingTextarea = card.querySelector('.edit-post-textarea');
-    if (existingTextarea) {
-      bodyEl.textContent = existingTextarea.value;
-      existingTextarea.remove();
-      bodyEl.classList.remove('d-none');
-      return;
-    }
+      const titleEl = card.querySelector('.post-title');
+      const bodyEl = card.querySelector('.post-body');
+      if (!titleEl || !bodyEl) return;
 
-    const textarea = document.createElement('textarea');
-    textarea.className = 'form-control bg-dark text-white border-secondary rounded-1 small mb-3 edit-post-textarea';
-    textarea.rows = 3;
-    textarea.value = bodyEl.textContent.trim();
+      const existingTitleInput = card.querySelector('.edit-post-title');
+      const existingBodyTextarea = card.querySelector('.edit-post-textarea');
 
-    bodyEl.classList.add('d-none');
-    bodyEl.insertAdjacentElement('afterend', textarea);
-    textarea.focus();
+      if (existingTitleInput || existingBodyTextarea) {
+        if (existingTitleInput) {
+          titleEl.textContent = existingTitleInput.value.trim() || titleEl.textContent;
+          existingTitleInput.remove();
+        }
+        if (existingBodyTextarea) {
+          bodyEl.textContent = existingBodyTextarea.value;
+          existingBodyTextarea.remove();
+        }
+        titleEl.classList.remove('d-none');
+        bodyEl.classList.remove('d-none');
+        return;
+      }
+
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.className = 'form-control form-control-sm bg-dark text-white border-secondary rounded-1 fw-semibold edit-post-title';
+      titleInput.value = titleEl.textContent.trim();
+
+      const bodyTextarea = document.createElement('textarea');
+      bodyTextarea.className = 'form-control bg-dark text-white border-secondary rounded-1 small mb-3 edit-post-textarea';
+      bodyTextarea.rows = 3;
+      bodyTextarea.value = bodyEl.textContent.trim();
+
+      titleEl.classList.add('d-none');
+      titleEl.insertAdjacentElement('afterend', titleInput);
+
+      bodyEl.classList.add('d-none');
+      bodyEl.insertAdjacentElement('afterend', bodyTextarea);
+
+      titleInput.focus();
+    });
   });
-});
