@@ -87,3 +87,105 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+const btnUserMenu = document.getElementById('btnUserMenu');
+const userMenuPopup = document.getElementById('userMenuPopup');
+const userMenuWrapper = document.getElementById('userMenuWrapper');
+const btnOpenCreatePost = document.querySelector('[data-bs-target="#modalBuatPost"]');
+const modalBuatPostEl = document.getElementById('modalBuatPost');
+
+if (btnUserMenu && userMenuPopup) {
+  btnUserMenu.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const isHidden = userMenuPopup.classList.toggle('d-none');
+    btnUserMenu.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  document.addEventListener('click', function (e) {
+    if (userMenuWrapper && !userMenuWrapper.contains(e.target)) {
+      userMenuPopup.classList.add('d-none');
+      btnUserMenu.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+if (btnOpenCreatePost && modalBuatPostEl && window.bootstrap && window.bootstrap.Modal) {
+  const createPostModal = bootstrap.Modal.getOrCreateInstance(modalBuatPostEl);
+  btnOpenCreatePost.addEventListener('click', function (e) {
+    e.preventDefault();
+    createPostModal.show();
+  });
+}
+
+function closeAllDeletePopups(exceptPopup) {
+  document.querySelectorAll('.delete-confirm-popup').forEach(function (popup) {
+    if (popup !== exceptPopup) {
+      popup.classList.add('d-none');
+      const trigger = popup.closest('.delete-popup-wrapper')?.querySelector('.btn-delete-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+document.querySelectorAll('.btn-delete-trigger').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const wrapper = this.closest('.delete-popup-wrapper');
+    const popup = wrapper ? wrapper.querySelector('.delete-confirm-popup') : null;
+    if (!popup) return;
+
+    const willOpen = popup.classList.contains('d-none');
+    closeAllDeletePopups(willOpen ? popup : null);
+
+    popup.classList.toggle('d-none', !willOpen);
+    this.setAttribute('aria-expanded', String(willOpen));
+  });
+});
+
+document.querySelectorAll('.btn-cancel-delete').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const popup = this.closest('.delete-confirm-popup');
+    const trigger = this.closest('.delete-popup-wrapper')?.querySelector('.btn-delete-trigger');
+    if (popup) popup.classList.add('d-none');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.querySelectorAll('.btn-confirm-delete').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const card = this.closest('.content-item');
+    if (card) card.remove();
+  });
+});
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.delete-popup-wrapper')) {
+    closeAllDeletePopups(null);
+  }
+});
+
+document.querySelectorAll('.btn-edit-post').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const card = this.closest('.content-item');
+    const bodyEl = card ? card.querySelector('.post-body') : null;
+    if (!bodyEl) return;
+
+    const existingTextarea = card.querySelector('.edit-post-textarea');
+    if (existingTextarea) {
+      bodyEl.textContent = existingTextarea.value;
+      existingTextarea.remove();
+      bodyEl.classList.remove('d-none');
+      return;
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.className = 'form-control bg-dark text-white border-secondary rounded-1 small mb-3 edit-post-textarea';
+    textarea.rows = 3;
+    textarea.value = bodyEl.textContent.trim();
+
+    bodyEl.classList.add('d-none');
+    bodyEl.insertAdjacentElement('afterend', textarea);
+    textarea.focus();
+  });
+});
