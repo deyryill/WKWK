@@ -83,7 +83,7 @@
             </div>
           </div>
 
-          <h6 class="text-white fw-semibold mb-3">{{ $post['title'] }}</h6>
+          <h6 class="post-title text-white fw-semibold mb-3">{{ $post['title'] }}</h6>
           <p class="post-body text-light small lh-base mb-4">{{ $post['body'] }}</p>
 
           <div class="d-flex justify-content-end align-items-center gap-3">
