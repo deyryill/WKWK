@@ -5,8 +5,8 @@
 @section('content')
 @php
   $daftarKonten = $posts ?? [
-    ['id' => 1, 'author' => 'User 1', 'body' => 'Berbagi sudut pandang pertama mengenai diskusi terbuka, ide baru, dan cara menjaga komunikasi yang sehat di ruang digital bersama komunitas.', 'persen' => '67% user setuju'],
-    ['id' => 2, 'author' => 'User 2', 'body' => 'Tanggapan lanjutan dari anggota komunitas mengenai pentingnya mendengarkan pendapat berbeda sebelum mengambil kesimpulan bersama.', 'persen' => '67% user setuju'],
+    ['id' => 1, 'author' => 'User 1', 'title' => 'apa aja',  'body' => 'Berbagi sudut pandang pertama mengenai diskusi terbuka, ide baru, dan cara menjaga komunikasi yang sehat di ruang digital bersama komunitas.', 'persen' => '67% user setuju'],
+    ['id' => 2, 'author' => 'User 2', 'title' => 'apa aja',  'body' => 'Tanggapan lanjutan dari anggota komunitas mengenai pentingnya mendengarkan pendapat berbeda sebelum mengambil kesimpulan bersama.', 'persen' => '67% user setuju'],
   ];
 @endphp
 
@@ -34,7 +34,31 @@
       @foreach ($daftarKonten as $item)
         @php $postId = (int) $item['id']; @endphp
         <article class="content-item card bg-black border-0 rounded-2 p-3 p-md-4 mb-3">
-          <h5 class="text-white fw-semibold mb-3">{{ $item['author'] }}</h5>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-white fw-semibold m-0">{{ $item['author'] }}</h5>
+
+            @auth
+              @if ((string) auth()->user()->role === '1')
+                <div class="position-relative delete-popup-wrapper">
+                  <button type="button" class="btn btn-link p-0 text-danger text-decoration-none btn-delete-trigger" data-post-id="{{ $postId }}" aria-expanded="false" title="Hapus Postingan" aria-label="Hapus Postingan">
+                    <i class="bi bi-trash fs-5"></i>
+                  </button>
+
+                  <div class="delete-confirm-popup d-none position-absolute end-0 top-100 mt-2 bg-dark border border-secondary rounded-2 p-2 shadow z-3" style="min-width: 140px;">
+                    <div class="d-flex flex-column gap-2">
+                      <button type="button" class="btn btn-outline-info btn-sm fw-semibold rounded-2 btn-cancel-delete">
+                        Batal
+                      </button>
+                      <button type="button" class="btn btn-danger btn-sm fw-semibold rounded-2 btn-confirm-delete" data-post-id="{{ $postId }}">
+                        Hapus
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              @endif
+            @endauth
+          </div>
+          <h5 class="text-white fw-semibold m-0">{{ $item['author'] }}</h6>
           <p class="text-light small lh-base mb-4">{{ $item['body'] }}</p>
 
           <div class="d-flex justify-content-end align-items-center gap-3">
