@@ -62,4 +62,4 @@ WKWK adalah aplikasi web berbasis Laravel untuk berbagi pemikiran, opini, atau p
 
 ## Anggota Kelompok
 - abi rachman chairaza
-- deries raditya hohoy
+- deriel raditya hohoy
