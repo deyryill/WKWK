@@ -1,6 +1,11 @@
 <nav id="mainHeader" class="navbar bg-dark px-4 py-3 fixed-top shadow-sm">
   <div class="container-fluid px-0">
-    <a class="navbar-brand fw-bold text-white fs-3 font-monospace m-0" href="{{ route('home') }}">WK</a>
+    <div class="d-flex align-items-center gap-3">
+      <a class="navbar-brand fw-bold text-white fs-3 font-monospace m-0" href="{{ route('home') }}">WK</a>
+      <a href="{{ route('explore') }}" class="btn btn-outline-info btn-sm rounded-2 px-3 fw-semibold font-monospace">
+        <i class="bi bi-grid me-1"></i>Semua
+      </a>
+    </div>
     @auth
       <div class="d-flex align-items-center gap-2">
         <button class="btn btn-outline-light rounded-2 px-2 py-1" type="button" data-bs-toggle="modal" data-bs-target="#modalBuatPost" title="Buat Postingan" aria-label="Buat Postingan">
@@ -17,12 +22,14 @@
               </div>
               <div class="overflow-hidden">
                 <div class="text-white fw-bold fs-6 text-truncate">{{ Auth::user()->name }}</div>
-                <div class="text-light small text-truncate">{{ Auth::user()->role ?? 'Member' }}</div>
+                <div class="text-light small text-truncate">{{ Auth::user()->role == 1 ? 'Moderator' : 'Member' }}</div>
               </div>
             </div>
             <ul class="list-unstyled mb-2">
               <li><a class="d-block py-1 text-white text-decoration-none" href="{{ route('profile') }}">Profil</a></li>
-              <li><a class="d-block py-1 text-white text-decoration-none" href="{{ route('setting') }}">Setting</a></li>
+              @if ((int) Auth::user()->role === 1)
+                <li><a class="d-block py-1 text-info fw-semibold text-decoration-none" href="{{ route('admin.dashboard') }}">Admin Panel</a></li>
+              @endif
             </ul>
             <hr class="border-secondary my-2">
             <form action="{{ route('logout') }}" method="POST">
@@ -47,7 +54,7 @@
         <h5 class="modal-title" id="modalBuatPostLabel">Buat Postingan</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
-      <form action="#" method="POST">
+      <form action="{{ route('confess.store') }}" method="POST">
         @csrf
         <div class="modal-body">
           <div class="mb-2">
@@ -55,6 +62,10 @@
           </div>
           <div class="mb-2">
             <textarea name="konten" rows="4" class="form-control bg-black text-white border-secondary rounded-1 shadow-none" placeholder="Bagikan pikiranmu..." required></textarea>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" name="anonymous" value="1" id="postAnon">
+              <label class="form-check-label small text-light" for="postAnon">Kirim sebagai Anonim</label>
+            </div>
           </div>
         </div>
         <div class="modal-footer border-secondary">
