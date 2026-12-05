@@ -61,5 +61,5 @@ WKWK adalah aplikasi web berbasis Laravel untuk berbagi pemikiran, opini, atau p
    - Akun Admin/Moderator bawaan (hasil migration): `admin@wkwkdb.local` / password: `12345678`
 
 ## Anggota Kelompok
-- abi rachman chairaza 10124003
-- deries raditya hohoy 10124037
+- abi rachman chairaza
+- deries raditya hohoy
